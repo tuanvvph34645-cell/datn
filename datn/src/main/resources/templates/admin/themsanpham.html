@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm Sản Phẩm</title>
+    <style>
+        body{font-family:Arial, sans-serif;background:#f4f7f9;margin:0}
+        .wrap{max-width:900px;margin:30px auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+        h1{margin-bottom:16px;color:#5d677a}
+        .form-row{display:flex;gap:16px}
+        .form-group{margin-bottom:14px;flex:1}
+        label{display:block;margin-bottom:6px;font-weight:600;color:#333}
+        input[type=text],select,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px}
+        textarea{min-height:120px}
+        .actions{margin-top:16px;display:flex;gap:10px}
+        .btn{padding:10px 14px;border:none;border-radius:6px;color:#fff;text-decoration:none;cursor:pointer}
+        .btn-primary{background:#007bff}
+        .btn-secondary{background:#6c757d}
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>Thêm sản phẩm</h1>
+
+    <form th:action="@{/quanlysanpham/add}" th:object="${sanPham}" method="post" enctype="multipart/form-data">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="tenSanPham">Tên sản phẩm</label>
+                <input id="tenSanPham" type="text" th:field="*{tenSanPham}" placeholder="Nhập tên sản phẩm" required>
+            </div>
+            <div class="form-group">
+                <label for="maSanPham">Mã sản phẩm</label>
+                <input id="maSanPham" type="text" th:field="*{maSanPham}" placeholder="VD: SP001" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="thuongHieu">Thương hiệu</label>
+                <select id="thuongHieu" th:field="*{thuongHieu.id}" required>
+                    <option value="">-- Chọn thương hiệu --</option>
+                    <option th:each="th : ${thuongHieuList}"
+                            th:value="${th.id}"
+                            th:text="${th.tenThuongHieu}"></option>
+                </select>
+
+            </div>
+
+            <div class="form-group">
+                <label for="trangThai">Tình trạng</label>
+                <select id="trangThai" th:field="*{trangThai}">
+                    <option th:value="true">Đang kinh doanh</option>
+                    <option th:value="false">Ngừng kinh doanh</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="moTa">Mô tả</label>
+            <textarea id="moTa" th:field="*{moTa}" placeholder="Mô tả ngắn gọn..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="file">Hình ảnh (tùy chọn)</label>
+            <input id="file" type="file" name="file" accept="image/*">
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-primary" type="submit">Lưu</button>
+            <a class="btn btn-secondary" th:href="@{/quanlysanpham}">Hủy</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

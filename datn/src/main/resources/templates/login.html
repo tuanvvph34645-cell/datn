@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Đăng nhập</title>
+  <style>
+    :root{
+      --bg:#f3f6fb;
+      --card:#ffffff;
+      --accent:#3b82f6;
+      --muted:#6b7280;
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#eef4ff);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .card{
+      width:100%;
+      max-width:420px;
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:0 8px 30px rgba(18,38,63,0.08);
+      padding:32px;
+      text-align:center;
+    }
+
+    /* logo ảnh */
+    .logo-img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 20px;
+      box-shadow: 0 0 10px rgba(59,130,246,0.3);
+    }
+
+    h1{
+      margin:8px 0 6px;
+      font-size:22px;
+    }
+    p.sub{
+      margin:0 0 20px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      text-align:left;
+    }
+    label{
+      font-size:13px;
+      color:var(--muted);
+    }
+    input[type="text"], input[type="password"]{
+      width:100%;
+      padding:12px 14px;
+      border-radius:10px;
+      border:1px solid #e6e9ef;
+      background:#fbfdff;
+      outline:none;
+      font-size:14px;
+      transition:all .2s;
+    }
+    input:focus{
+      box-shadow:0 0 0 4px rgba(59,130,246,0.08);
+      border-color:rgba(59,130,246,0.6);
+    }
+
+    .row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .checkbox{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .btn{
+      padding:12px 14px;
+      border-radius:10px;
+      border:0;
+      background:var(--accent);
+      color:#fff;
+      font-weight:600;
+      cursor:pointer;
+      font-size:15px;
+      width:100%;
+      margin-top:10px;
+      transition:background .2s, transform .1s;
+    }
+    .btn:hover{
+      background:#2563eb;
+    }
+    .btn:active{
+      transform:translateY(1px);
+    }
+
+    .meta{
+      font-size:13px;
+      color:var(--muted);
+      text-align:center;
+      margin-top:14px;
+    }
+
+    .small-link{
+      font-size:13px;
+      color:var(--accent);
+      text-decoration:none;
+    }
+    .small-link:hover{
+      text-decoration:underline;
+    }
+
+    .error{
+      color:#b91c1c;
+      font-size:13px;
+      display:none;
+      text-align:center;
+      margin-top:8px;
+    }
+
+    @media (max-width:480px){
+      .card{padding:20px}
+      .logo-img{width:80px;height:80px;}
+    }
+  </style>
+</head>
+<body>
+<main class="card" role="main">
+  <!-- Logo ảnh nằm trên cùng -->
+  <img src="PL.jpg" alt="Logo" class="logo-img">
+
+  <h1>Đăng nhập</h1>
+  <p class="sub">Chào mừng trở lại 👋</p>
+
+  <form id="loginForm" autocomplete="on">
+    <div>
+      <label for="email">Email hoặc tên đăng nhập</label>
+      <input id="email" name="email" type="text" placeholder="ví dụ: van.tien@example.com" required>
+    </div>
+
+    <div>
+      <label for="password">Mật khẩu</label>
+      <div style="position:relative">
+        <input id="password" name="password" type="password" placeholder="Mật khẩu" required>
+        <button type="button" id="togglePwd" aria-label="Hiện mật khẩu" style="position:absolute;right:8px;top:8px;border:0;background:transparent;cursor:pointer;font-size:13px;color:var(--muted)">Hiện</button>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:4px">
+      <label class="checkbox">
+        <input type="checkbox" id="remember">
+        <span style="font-size:13px;color:var(--muted)">Ghi nhớ</span>
+      </label>
+      <a href="/quenmatkhau" class="small-link">Quên mật khẩu?</a>
+
+    </div>
+
+    <div class="error" id="error">Vui lòng điền đầy đủ thông tin.</div>
+
+    <button class="btn" type="submit">Đăng nhập</button>
+  </form>
+
+  <p class="meta">Chưa có tài khoản? <a href="/dangki" class="small-link">Đăng ký</a></p>
+</main>
+
+<script>
+  const form = document.getElementById('loginForm');
+  const err = document.getElementById('error');
+  const pwd = document.getElementById('password');
+  const toggle = document.getElementById('togglePwd');
+
+  toggle.addEventListener('click', ()=>{
+    const isPwd = pwd.type === 'password';
+    pwd.type = isPwd ? 'text' : 'password';
+    toggle.textContent = isPwd ? 'Ẩn' : 'Hiện';
+    toggle.setAttribute('aria-label', isPwd ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+  });
+
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    err.style.display = 'none';
+    const email = form.email.value.trim();
+    const password = form.password.value.trim();
+    if(!email || !password){
+      err.textContent = 'Vui lòng điền đầy đủ thông tin.';
+      err.style.display = 'block';
+      return;
+    }
+    if(email === 'admin@example.com' && password === '123456'){
+      alert('Đăng nhập thành công — chuyển hướng...');
+    } else {
+      err.textContent = 'Email hoặc mật khẩu không đúng.';
+      err.style.display = 'block';
+    }
+  });
+</script>
+</body>
+</html>

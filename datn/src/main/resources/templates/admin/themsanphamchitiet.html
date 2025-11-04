@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm Chi Tiết Sản Phẩm</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<div class="container mt-4 p-4 bg-white rounded shadow-sm">
+    <h3 class="text-success mb-3">Thêm chi tiết cho sản phẩm</h3>
+
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+    <!-- ✅ KHÔNG có th:if trước form -->
+    <form th:action="@{/quanlysanphamchitiet/add}" th:object="${spct}" method="post">
+        <input type="hidden" th:field="*{sanPham.id}"/>
+
+        <!-- ✅ Thông báo lỗi tổng phải nằm bên trong form -->
+        <div th:if="${#fields.hasAnyErrors()}" class="alert alert-danger mb-3">
+            Vui lòng kiểm tra lại các trường nhập liệu bên dưới.
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Màu sắc</label>
+                <select class="form-select" th:field="*{mauSac.id}">
+
+                    <option th:each="m : ${mauSacList}" th:value="${m.id}" th:text="${m.tenMauSac}"></option>
+                </select>
+                <div class="text-danger small" th:errors="*{mauSac}"></div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Kích thước</label>
+                <select class="form-select" th:field="*{kichThuoc.id}">
+
+                    <option th:each="k : ${kichThuocList}" th:value="${k.id}" th:text="${k.tenKichThuoc}"></option>
+                </select>
+                <div class="text-danger small" th:errors="*{kichThuoc}"></div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Chất liệu</label>
+                <select class="form-select" th:field="*{chatLieu.id}">
+
+                    <option th:each="c : ${chatLieuList}" th:value="${c.id}" th:text="${c.tenChatLieu}"></option>
+                </select>
+                <div class="text-danger small" th:errors="*{chatLieu}"></div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Khóa áo</label>
+                <select class="form-select" th:field="*{khoaAo.id}">
+
+                    <option th:each="k : ${khoaAoList}" th:value="${k.id}" th:text="${k.tenKhoaAo}"></option>
+                </select>
+                <div class="text-danger small" th:errors="*{khoaAo}"></div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Đơn giá</label>
+                <input type="number" step="0.01" class="form-control" th:field="*{donGia}">
+                <div class="text-danger small" th:errors="*{donGia}"></div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Số lượng</label>
+                <input type="number" class="form-control" th:field="*{soLuong}">
+                <div class="text-danger small" th:errors="*{soLuong}"></div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Trạng thái</label>
+            <select class="form-select" th:field="*{trangThai}">
+                <option th:value="true">Còn hàng</option>
+                <option th:value="false">Hết hàng</option>
+            </select>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success">Thêm</button>
+            <a th:href="@{'/quanlysanphamchitiet/' + ${spct.sanPham.id}}" class="btn btn-secondary">Hủy</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Chỉnh sửa thuộc tính</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-warning text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Chỉnh sửa thuộc tính</h5>
+            <a th:href="@{'/quanlydanhmuc?type=' + ${type}}" class="btn btn-light btn-sm">
+                <i class="fa fa-arrow-left"></i> Quay lại
+            </a>
+        </div>
+
+        <div class="card-body">
+            <form th:action="@{'/quanlydanhmuc/update/' + ${type} + '/' + ${item.id}}" method="post">
+
+                <!-- Mã -->
+                <div class="mb-3" th:switch="${type}">
+                    <label class="form-label">Mã</label>
+                    <input th:case="'mausac'" th:value="${item.maMauSac}" type="text" name="ma" class="form-control" required>
+                    <input th:case="'kichthuoc'" th:value="${item.maKichThuoc}" type="text" name="ma" class="form-control" required>
+                    <input th:case="'chatlieu'" th:value="${item.maChatLieu}" type="text" name="ma" class="form-control" required>
+                    <input th:case="'khoaao'" th:value="${item.maKhoaAo}" type="text" name="ma" class="form-control" required>
+                </div>
+
+                <!-- Tên -->
+                <div class="mb-3" th:switch="${type}">
+                    <label class="form-label">Tên</label>
+                    <input th:case="'mausac'" th:value="${item.tenMauSac}" type="text" name="ten" class="form-control" required>
+                    <input th:case="'kichthuoc'" th:value="${item.tenKichThuoc}" type="text" name="ten" class="form-control" required>
+                    <input th:case="'chatlieu'" th:value="${item.tenChatLieu}" type="text" name="ten" class="form-control" required>
+                    <input th:case="'khoaao'" th:value="${item.tenKhoaAo}" type="text" name="ten" class="form-control" required>
+                </div>
+
+                <!-- Trạng thái -->
+                <div class="mb-3">
+                    <label class="form-label">Trạng thái</label>
+                    <select name="trangThai" class="form-select">
+                        <option th:value="1" th:selected="${item.trangThai == 1}">Hoạt động</option>
+                        <option th:value="0" th:selected="${item.trangThai == 0}">Ngưng</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-warning text-white">
+                    <i class="fa fa-save"></i> Cập nhật
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://kit.fontawesome.com/a076d05399.js"></script>
+</body>
+</html>
